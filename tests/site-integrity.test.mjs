@@ -4,6 +4,7 @@ import path from "node:path";
 import test from "node:test";
 import { fileURLToPath } from "node:url";
 
+import { POSTS_PER_PAGE } from "../src/consts.ts";
 import { getTagSlug } from "../src/utils/tags.ts";
 
 const projectRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
@@ -45,12 +46,25 @@ test("tag slugs use one kebab-case route format", () => {
 	assert.equal(getTagSlug("Reinforcement Learning"), "reinforcement-learning");
 });
 
+async function countPublishedPosts() {
+	const contentDir = path.join(projectRoot, "src", "content", "blog");
+	const entries = await readdir(contentDir, { withFileTypes: true });
+	const files = entries.filter((entry) => entry.isFile() && entry.name.endsWith(".md"));
+	const drafts = await Promise.all(
+		files.map(async (file) => /^draft:\s*true\s*$/m.test(await readFile(path.join(contentDir, file.name), "utf8")))
+	);
+	return files.length - drafts.filter(Boolean).length;
+}
+
 test("pagination metadata and copy use the middle-dot separator", async () => {
+	const totalPages = Math.max(1, Math.ceil((await countPublishedPosts()) / POSTS_PER_PAGE));
+	if (totalPages < 2) return;
+
 	const outputPath = path.join(distRoot, "blog", "page", "2", "index.html");
 	const output = await readFile(outputPath, "utf8");
 
 	assert.match(output, /<title>Blog · Page 2 \| SEARO1 Blog<\/title>/);
-	assert.match(output, /· Page 2 of 2/);
+	assert.match(output, new RegExp(`· Page 2 of ${totalPages}<`));
 	assert.doesNotMatch(output, /\?\?Page|繚/);
 });
 

@@ -2,11 +2,9 @@
 import { getCollection } from "astro:content";
 import Layout from "@/layouts/Layout.astro";
 import PostCard from "@/components/PostCard.astro";
-import { SITE_TITLE } from "@/consts";
+import { SITE_TITLE, POSTS_PER_PAGE } from "@/consts";
 
 const BASE = import.meta.env.BASE_URL;
-
-const POSTS_PER_PAGE = 5;
 
 const allPosts = await getCollection("blog");
 const posts = allPosts
