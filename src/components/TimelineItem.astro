@@ -1,0 +1,20 @@
+---
+interface Props {
+	active?: boolean;
+}
+
+const { active = false } = Astro.props;
+---
+
+<div class="relative mb-8 last:mb-0">
+	<div
+		class:list={[
+			"absolute -left-[29px] top-1.5 h-3.5 w-3.5 rounded-full border-2",
+			active
+				? "border-green-500 bg-green-100 dark:bg-green-900/40"
+				: "border-zinc-400 bg-zinc-100 dark:border-zinc-500 dark:bg-zinc-700",
+		]}
+	>
+	</div>
+	<slot />
+</div>

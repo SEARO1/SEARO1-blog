@@ -1,9 +1,174 @@
 ---
 import Layout from "@/layouts/Layout.astro";
 import SectionCard from "@/components/SectionCard.astro";
+import TimelineItem from "@/components/TimelineItem.astro";
+import BulletList from "@/components/BulletList.astro";
 import { SITE_TITLE } from "@/consts";
 
 const BASE = import.meta.env.BASE_URL;
+
+const LINKS = [
+	{
+		label: "cheungwaiman1222@gmail.com",
+		href: "mailto:cheungwaiman1222@gmail.com",
+		icon: "mail",
+		external: false,
+	},
+	{
+		label: "LinkedIn",
+		href: "https://www.linkedin.com/in/kenny-cheung-2660423a9",
+		icon: "linkedin",
+		external: true,
+	},
+	{
+		label: "GitHub · SEARO1",
+		href: "https://github.com/SEARO1",
+		icon: "github",
+		external: true,
+	},
+];
+
+const PROFILE =
+	"AI software engineer at VeServe building production speech analytics — call-centre audio becomes transcripts, LLM summaries, tags and trend reports — across a TypeScript/Node, PostgreSQL and React stack with Azure Speech, Azure OpenAI/DeepSeek, Docker and GitHub Actions. Final-year Computer and Data Engineering student at CityU.";
+
+const EXPERIENCE = [
+	{
+		company: "VeServe Company Limited",
+		note: "AI call-centre &amp; omnichannel platform",
+		location: "Hong Kong",
+		role: "AI Software Engineer (Part-time)",
+		period: "Sep 2026 – Present",
+		active: true,
+		bullets: [
+			"Own the speech-analytics platform end to end: 240 REST endpoints over 65+ PostgreSQL models, turning call audio into transcripts, LLM summaries, tags, sentiment and trend reports in a React/Ant Design dashboard.",
+			"Shipped live PABX call monitoring: WebSocket audio → streaming STT → live transcript with inline AI assist, with each recording auto-imported into the batch pipeline when the call ends.",
+			"Designed a database-backed engine registry so four STT engines (Azure, Whisper, BytePlus, Qwen) and two LLMs (Azure OpenAI, DeepSeek) can be switched in-product without a redeploy.",
+			"Hardened the product for enterprise rollout: multi-tenant data isolation, granular role permissions, audit trail, PII redaction, retention rules and Microsoft Entra SSO.",
+			"Raised the release gate to 3,930 server and 1,363 client tests, plus typecheck, lint and documentation-link checks; automated delivery with Docker and GitHub Actions to an Azure VM and a DigitalOcean droplet.",
+		],
+	},
+	{
+		company: "VeServe Company Limited",
+		note: "AI call-centre &amp; omnichannel platform",
+		location: "Hong Kong",
+		role: "Project Assistant (Intern)",
+		period: "May 2026 – Sep 2026",
+		active: false,
+		bullets: [
+			"Took the product from an empty repository to a working MVP in four months: ffmpeg ingest into Azure Blob, Azure STT with speaker diarisation and language detection, LLM summarisation/tagging/trend analysis, and the first dashboard.",
+			"Turned call-centre operator workflows into specs, API documentation and test cases; built the doc system whose 2,000+ internal cross-links are now checked in CI.",
+		],
+	},
+];
+
+const TONE = {
+	blue: "bg-blue-100 text-blue-700 dark:bg-blue-900/40 dark:text-blue-300",
+	sky: "bg-sky-100 text-sky-700 dark:bg-sky-900/40 dark:text-sky-300",
+	purple: "bg-purple-100 text-purple-700 dark:bg-purple-900/40 dark:text-purple-300",
+	orange: "bg-orange-100 text-orange-700 dark:bg-orange-900/40 dark:text-orange-300",
+	yellow: "bg-yellow-100 text-yellow-700 dark:bg-yellow-900/40 dark:text-yellow-300",
+	green: "bg-green-100 text-green-700 dark:bg-green-900/40 dark:text-green-300",
+	violet: "bg-violet-100 text-violet-700 dark:bg-violet-900/40 dark:text-violet-300",
+	teal: "bg-teal-100 text-teal-700 dark:bg-teal-900/40 dark:text-teal-300",
+	cyan: "bg-cyan-100 text-cyan-700 dark:bg-cyan-900/40 dark:text-cyan-300",
+	amber: "bg-amber-100 text-amber-700 dark:bg-amber-900/40 dark:text-amber-300",
+	neutral: "bg-zinc-100 text-zinc-700 dark:bg-zinc-700/60 dark:text-zinc-300",
+} satisfies Record<string, string>;
+
+type Tone = keyof typeof TONE;
+type SkillItem = { name: string; tone?: Tone };
+type SkillGroup = { group: string; tone: Tone; wide: boolean; items: SkillItem[] };
+
+const SKILLS: SkillGroup[] = [
+	{
+		group: "Languages",
+		tone: "neutral",
+		wide: false,
+		items: [
+			{ name: "Python", tone: "yellow" },
+			{ name: "TypeScript / JavaScript", tone: "sky" },
+			{ name: "Java (OOP)", tone: "orange" },
+			{ name: "C++", tone: "purple" },
+			{ name: "SQL", tone: "green" },
+			{ name: "HTML/CSS", tone: "blue" },
+		],
+	},
+	{
+		group: "AI / ML",
+		tone: "violet",
+		wide: false,
+		items: [
+			{ name: "LLM APIs (Azure OpenAI, DeepSeek)" },
+			{ name: "Prompt &amp; structured-output design" },
+			{ name: "Speech-to-text (Azure, Whisper, BytePlus, Qwen)" },
+			{ name: "RAG with Qdrant" },
+			{ name: "Sentiment &amp; emotion analytics" },
+		],
+	},
+	{
+		group: "Backend / Data",
+		tone: "green",
+		wide: false,
+		items: [
+			{ name: "Node.js" },
+			{ name: "Express" },
+			{ name: "Prisma" },
+			{ name: "PostgreSQL" },
+			{ name: "REST" },
+			{ name: "WebSocket" },
+			{ name: "Docker" },
+			{ name: "Azure Blob Storage" },
+		],
+	},
+	{
+		group: "Frontend",
+		tone: "cyan",
+		wide: false,
+		items: [{ name: "React" }, { name: "Ant Design" }, { name: "Vite" }],
+	},
+	{
+		group: "Tooling",
+		tone: "amber",
+		wide: true,
+		items: [
+			{ name: "Git" },
+			{ name: "GitHub Actions (CI/CD)" },
+			{ name: "Claude Code &amp; DeepSeek Harness" },
+			{ name: "ffmpeg" },
+		],
+	},
+];
+
+const PROJECTS = [
+	{
+		name: "Facial Expression Recognition for Mental Health",
+		stack: "PyTorch · Flask",
+		desc: "PyTorch comparison of Swin Transformer, Vision Transformer and a custom CNN on FER2013 and CK+, with a Flask demo and weights published on Hugging Face.",
+	},
+	{
+		name: "AI Study Assistant",
+		stack: "HTML/CSS/JS · LLM API",
+		desc: "Calls an LLM API to generate exercises, summaries and explanations on demand.",
+	},
+	{
+		name: "Mental Health Chatbot",
+		stack: "HTML/CSS/JS · face-api.js",
+		desc: "face-api.js emotion tracking feeding an LLM chat that adapts its replies.",
+	},
+];
+
+const SIDE_PROJECTS = [
+	{
+		name: "Library Management System",
+		stack: "C++",
+		desc: "Book tracking system with borrowing and returns.",
+	},
+	{
+		name: "ATM Simulator",
+		stack: "Java (OOP)",
+		desc: "Account, balance and transaction flows modelled in OOP.",
+	},
+];
 ---
 
 <Layout title={`About | ${SITE_TITLE}`}>
@@ -15,74 +180,118 @@ const BASE = import.meta.env.BASE_URL;
 				<div class="flex items-center gap-5">
 					<img
 						src={`${BASE}/avatar.jpg`}
-						alt="Cheung Wai Man"
+						alt="Kenny Cheung"
 						class="h-24 w-24 rounded-full object-cover ring-2 ring-zinc-200/50 dark:ring-zinc-700/50"
 					/>
 					<div>
 						<h1 class="text-4xl font-bold tracking-tight text-zinc-900 dark:text-zinc-100 md:text-5xl">
-							Cheung Wai Man
+							Kenny Cheung
 						</h1>
+						<p class="mt-1 text-sm text-zinc-500 dark:text-zinc-500">Cheung Wai Man · Hong Kong</p>
 						<p class="mt-1 text-lg text-zinc-600 dark:text-zinc-400">
-							Computer and Data Engineering Student · City University of Hong Kong
+							AI Software Engineer · BEng Computer &amp; Data Engineering, CityU
 						</p>
 					</div>
 				</div>
 				<div class="mt-4 flex flex-wrap gap-3">
-					<a
-						href="mailto:cheungwaiman1222@gmail.com"
-						class="inline-flex items-center gap-1.5 rounded-lg border border-zinc-200 bg-white px-3 py-1.5 text-sm font-medium text-zinc-700 shadow-sm transition-colors hover:border-zinc-300 hover:bg-zinc-50 dark:border-zinc-700 dark:bg-zinc-800 dark:text-zinc-300 dark:hover:bg-zinc-700"
-					>
-						<svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-							<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
-						</svg>
-						cheungwaiman1222@gmail.com
-					</a>
-					<a
-						href="https://github.com/SEARO1"
-						target="_blank"
-						rel="noopener noreferrer"
-						class="inline-flex items-center gap-1.5 rounded-lg border border-zinc-200 bg-white px-3 py-1.5 text-sm font-medium text-zinc-700 shadow-sm transition-colors hover:border-zinc-300 hover:bg-zinc-50 dark:border-zinc-700 dark:bg-zinc-800 dark:text-zinc-300 dark:hover:bg-zinc-700"
-					>
-						<svg class="h-4 w-4" fill="currentColor" viewBox="0 0 24 24">
-							<path fill-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.531 1.032 1.531 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z" clip-rule="evenodd" />
-						</svg>
-						SEARO1
-					</a>
+					{
+						LINKS.map((link) => (
+							<a
+								href={link.href}
+								target={link.external ? "_blank" : undefined}
+								rel={link.external ? "noopener noreferrer" : undefined}
+								class="inline-flex items-center gap-1.5 rounded-lg border border-zinc-200 bg-white px-3 py-1.5 text-sm font-medium text-zinc-700 shadow-sm transition-colors hover:border-zinc-300 hover:bg-zinc-50 dark:border-zinc-700 dark:bg-zinc-800 dark:text-zinc-300 dark:hover:bg-zinc-700"
+							>
+								{link.icon === "mail" && (
+									<svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+										<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+									</svg>
+								)}
+								{link.icon === "linkedin" && (
+									<svg class="h-4 w-4" fill="currentColor" viewBox="0 0 24 24">
+										<path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 110-4.13 2.06 2.06 0 010 4.13zM7.12 20.45H3.56V9h3.56v11.45z" />
+									</svg>
+								)}
+								{link.icon === "github" && (
+									<svg class="h-4 w-4" fill="currentColor" viewBox="0 0 24 24">
+										<path fill-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.531 1.032 1.531 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z" clip-rule="evenodd" />
+									</svg>
+								)}
+								{link.label}
+							</a>
+						))
+					}
 				</div>
 			</header>
 
 			<!-- Profile Summary -->
 			<section class="mb-10">
 				<h2 class="mb-3 text-xl font-semibold text-zinc-900 dark:text-zinc-100">Profile</h2>
-				<p class="text-zinc-600 dark:text-zinc-400">
-					Motivated Computer and Data Engineering student seeking an internship to apply expertise in programming, algorithm design, and networking. Passionate about bridging theoretical knowledge with real-world applications to develop scalable and secure solutions.
-				</p>
+				<p class="text-zinc-600 dark:text-zinc-400">{PROFILE}</p>
+			</section>
+
+			<!-- Experience -->
+			<section class="mb-10">
+				<h2 class="mb-6 text-xl font-semibold text-zinc-900 dark:text-zinc-100">Experience</h2>
+				<div class="relative ml-2 pl-8 before:absolute before:left-[11px] before:top-2 before:h-[calc(100%-1rem)] before:w-[2px] before:bg-zinc-200 dark:before:bg-zinc-700">
+					{
+						EXPERIENCE.map((job) => (
+							<TimelineItem active={job.active}>
+								<SectionCard>
+									<div class="flex flex-wrap items-start justify-between gap-2">
+										<div>
+											<h3 class="font-semibold text-zinc-900 dark:text-zinc-100">
+												{job.company}
+												<span class="ml-1 font-normal text-zinc-500 dark:text-zinc-400">— <Fragment set:html={job.note} /></span>
+											</h3>
+											<p class="mt-0.5 text-sm font-medium text-zinc-700 dark:text-zinc-300">{job.role}</p>
+										</div>
+										<div class="flex shrink-0 flex-col items-end gap-1">
+											<span
+												class:list={[
+													"rounded-full px-2.5 py-0.5 text-xs font-medium",
+													job.active
+														? "bg-green-100 text-green-700 dark:bg-green-900/40 dark:text-green-400"
+														: "bg-zinc-100 text-zinc-600 dark:bg-zinc-700/60 dark:text-zinc-400",
+												]}
+											>
+												{job.period}
+											</span>
+											<span class="text-xs text-zinc-500 dark:text-zinc-500">{job.location}</span>
+										</div>
+									</div>
+									<BulletList items={job.bullets} />
+								</SectionCard>
+							</TimelineItem>
+						))
+					}
+				</div>
 			</section>
 
 			<!-- Education Timeline -->
 			<section class="mb-10">
 				<h2 class="mb-6 text-xl font-semibold text-zinc-900 dark:text-zinc-100">Education</h2>
 				<div class="relative ml-2 pl-8 before:absolute before:left-[11px] before:top-2 before:h-[calc(100%-1rem)] before:w-[2px] before:bg-zinc-200 dark:before:bg-zinc-700">
-					<div class="relative mb-8 last:mb-0">
-						<div class="absolute -left-[29px] top-1.5 h-3.5 w-3.5 rounded-full border-2 border-green-500 bg-green-100 dark:bg-green-900/40"></div>
+					<TimelineItem active>
 						<SectionCard>
 							<div class="flex items-start justify-between gap-3">
 								<div>
 									<h3 class="font-semibold text-zinc-900 dark:text-zinc-100">City University of Hong Kong</h3>
-									<p class="text-sm text-zinc-600 dark:text-zinc-400">Bachelor of Engineering in Computer and Data Engineering</p>
+									<p class="text-sm text-zinc-600 dark:text-zinc-400">BEng in Computer and Data Engineering</p>
 								</div>
-								<span class="shrink-0 rounded-full bg-green-100 px-2.5 py-0.5 text-xs font-medium text-green-700 dark:bg-green-900/40 dark:text-green-400">2024–Present</span>
+								<span class="shrink-0 rounded-full bg-green-100 px-2.5 py-0.5 text-xs font-medium text-green-700 dark:bg-green-900/40 dark:text-green-400">2024–2027 (Expected)</span>
 							</div>
-							<div class="mt-3 flex flex-wrap gap-1.5">
+							<p class="mt-3 text-sm text-zinc-600 dark:text-zinc-400">Relevant coursework</p>
+							<div class="mt-1.5 flex flex-wrap gap-1.5">
+								<span class="rounded-md bg-zinc-200/70 px-2 py-0.5 text-xs font-medium text-zinc-700 dark:bg-zinc-700/60 dark:text-zinc-300">Data Structures &amp; Algorithms</span>
 								<span class="rounded-md bg-zinc-200/70 px-2 py-0.5 text-xs font-medium text-zinc-700 dark:bg-zinc-700/60 dark:text-zinc-300">Microcomputer Systems</span>
-								<span class="rounded-md bg-zinc-200/70 px-2 py-0.5 text-xs font-medium text-zinc-700 dark:bg-zinc-700/60 dark:text-zinc-300">Circuit Design</span>
 								<span class="rounded-md bg-zinc-200/70 px-2 py-0.5 text-xs font-medium text-zinc-700 dark:bg-zinc-700/60 dark:text-zinc-300">Networking</span>
+								<span class="rounded-md bg-zinc-200/70 px-2 py-0.5 text-xs font-medium text-zinc-700 dark:bg-zinc-700/60 dark:text-zinc-300">Circuit Design</span>
 								<span class="rounded-md bg-zinc-200/70 px-2 py-0.5 text-xs font-medium text-zinc-700 dark:bg-zinc-700/60 dark:text-zinc-300">Java Programming</span>
 							</div>
 						</SectionCard>
-					</div>
-					<div class="relative mb-8 last:mb-0">
-						<div class="absolute -left-[29px] top-1.5 h-3.5 w-3.5 rounded-full border-2 border-zinc-400 bg-zinc-100 dark:border-zinc-500 dark:bg-zinc-700"></div>
+					</TimelineItem>
+					<TimelineItem>
 						<SectionCard>
 							<div class="flex items-start justify-between gap-3">
 								<div>
@@ -91,10 +300,11 @@ const BASE = import.meta.env.BASE_URL;
 								</div>
 								<span class="shrink-0 rounded-full bg-zinc-100 px-2.5 py-0.5 text-xs font-medium text-zinc-600 dark:bg-zinc-700/60 dark:text-zinc-400">2022–2024</span>
 							</div>
-							<p class="mt-2 text-sm text-zinc-600 dark:text-zinc-400">Notable coursework: Data Structure, Algorithm, Programming Language</p>
-							<p class="mt-1 text-sm text-zinc-600 dark:text-zinc-400">Projects: Library management system, ATM system, web pages (HTML, C++, Java OOP)</p>
+							<p class="mt-2 text-sm text-zinc-600 dark:text-zinc-400">
+								Built a library management system (C++) and an ATM simulator (Java, OOP).
+							</p>
 						</SectionCard>
-					</div>
+					</TimelineItem>
 				</div>
 			</section>
 
@@ -102,61 +312,53 @@ const BASE = import.meta.env.BASE_URL;
 			<section class="mb-10">
 				<h2 class="mb-4 text-xl font-semibold text-zinc-900 dark:text-zinc-100">Technical Skills</h2>
 				<div class="grid gap-4 sm:grid-cols-2">
-					<SectionCard>
-						<h3 class="mb-3 text-sm font-semibold uppercase tracking-wide text-zinc-500 dark:text-zinc-400">Programming Languages</h3>
-						<div class="flex flex-wrap gap-2">
-							<span class="rounded-lg bg-blue-100 px-2.5 py-1 text-sm font-medium text-blue-700 dark:bg-blue-900/40 dark:text-blue-300">HTML</span>
-							<span class="rounded-lg bg-purple-100 px-2.5 py-1 text-sm font-medium text-purple-700 dark:bg-purple-900/40 dark:text-purple-300">C++</span>
-							<span class="rounded-lg bg-orange-100 px-2.5 py-1 text-sm font-medium text-orange-700 dark:bg-orange-900/40 dark:text-orange-300">Java</span>
-							<span class="rounded-lg bg-yellow-100 px-2.5 py-1 text-sm font-medium text-yellow-700 dark:bg-yellow-900/40 dark:text-yellow-300">Python</span>
-							<span class="rounded-lg bg-green-100 px-2.5 py-1 text-sm font-medium text-green-700 dark:bg-green-900/40 dark:text-green-300">SQL</span>
-						</div>
-					</SectionCard>
-					<SectionCard>
-						<h3 class="mb-3 text-sm font-semibold uppercase tracking-wide text-zinc-500 dark:text-zinc-400">Core Concepts</h3>
-						<div class="flex flex-wrap gap-2">
-							<span class="rounded-lg bg-zinc-100 px-2.5 py-1 text-sm font-medium text-zinc-700 dark:bg-zinc-700/60 dark:text-zinc-300">Data Structure</span>
-							<span class="rounded-lg bg-zinc-100 px-2.5 py-1 text-sm font-medium text-zinc-700 dark:bg-zinc-700/60 dark:text-zinc-300">Algorithm</span>
-							<span class="rounded-lg bg-zinc-100 px-2.5 py-1 text-sm font-medium text-zinc-700 dark:bg-zinc-700/60 dark:text-zinc-300">OOP</span>
-							<span class="rounded-lg bg-zinc-100 px-2.5 py-1 text-sm font-medium text-zinc-700 dark:bg-zinc-700/60 dark:text-zinc-300">Networking</span>
-						</div>
-					</SectionCard>
+					{
+						SKILLS.map((group) => (
+							<SectionCard class={group.wide ? "sm:col-span-2" : undefined}>
+								<h3 class="mb-3 text-sm font-semibold uppercase tracking-wide text-zinc-500 dark:text-zinc-400">{group.group}</h3>
+								<div class="flex flex-wrap gap-2">
+									{group.items.map((item) => (
+										<span
+											class:list={[
+												"rounded-lg px-2.5 py-1 text-sm font-medium",
+												TONE[item.tone ?? group.tone],
+											]}
+										>
+											<Fragment set:html={item.name} />
+										</span>
+									))}
+								</div>
+							</SectionCard>
+						))
+					}
 				</div>
 			</section>
 
 			<!-- Projects -->
 			<section class="mb-10">
-				<h2 class="mb-4 text-xl font-semibold text-zinc-900 dark:text-zinc-100">Key Projects</h2>
+				<h2 class="mb-4 text-xl font-semibold text-zinc-900 dark:text-zinc-100">Projects</h2>
 				<div class="space-y-4">
-					<SectionCard>
-						<div class="flex items-start justify-between gap-3">
-							<h3 class="font-semibold text-zinc-900 dark:text-zinc-100">AI Study Assistant Web App</h3>
-							<span class="shrink-0 rounded-md bg-amber-100 px-2 py-0.5 text-xs font-medium text-amber-700 dark:bg-amber-900/40 dark:text-amber-400">HTML/CSS/JS · AI APIs</span>
-						</div>
-						<p class="mt-2 text-sm text-zinc-600 dark:text-zinc-400">
-							Developed an interactive platform using HTML/CSS/JS and AI APIs to generate exercises, summaries, and explain concepts.
-						</p>
-					</SectionCard>
-					<SectionCard>
-						<div class="flex items-start justify-between gap-3">
-							<h3 class="font-semibold text-zinc-900 dark:text-zinc-100">Mental Health Chatbot</h3>
-							<span class="shrink-0 rounded-md bg-amber-100 px-2 py-0.5 text-xs font-medium text-amber-700 dark:bg-amber-900/40 dark:text-amber-400">HTML/CSS/JS · face.js</span>
-						</div>
-						<p class="mt-2 text-sm text-zinc-600 dark:text-zinc-400">
-							Integrated face.js API for emotion tracking with an AI chatbot to support users' mental health.
-						</p>
-					</SectionCard>
+					{
+						PROJECTS.map((project) => (
+							<SectionCard>
+								<div class="flex items-start justify-between gap-3">
+									<h3 class="font-semibold text-zinc-900 dark:text-zinc-100">{project.name}</h3>
+									<span class="shrink-0 rounded-md bg-amber-100 px-2 py-0.5 text-xs font-medium text-amber-700 dark:bg-amber-900/40 dark:text-amber-400">{project.stack}</span>
+								</div>
+								<p class="mt-2 text-sm text-zinc-600 dark:text-zinc-400">{project.desc}</p>
+							</SectionCard>
+						))
+					}
 					<div class="grid gap-4 sm:grid-cols-2">
-						<SectionCard padding="sm">
-							<h3 class="font-semibold text-zinc-900 dark:text-zinc-100">Library Management System</h3>
-							<span class="mt-1 block text-xs text-zinc-500 dark:text-zinc-400">C++</span>
-							<p class="mt-1 text-sm text-zinc-600 dark:text-zinc-400">Efficient book tracking system</p>
-						</SectionCard>
-						<SectionCard padding="sm">
-							<h3 class="font-semibold text-zinc-900 dark:text-zinc-100">Banking Operations</h3>
-							<span class="mt-1 block text-xs text-zinc-500 dark:text-zinc-400">Java</span>
-							<p class="mt-1 text-sm text-zinc-600 dark:text-zinc-400">Secure banking operations system</p>
-						</SectionCard>
+						{
+							SIDE_PROJECTS.map((project) => (
+								<SectionCard padding="sm">
+									<h3 class="font-semibold text-zinc-900 dark:text-zinc-100">{project.name}</h3>
+									<span class="mt-1 block text-xs text-zinc-500 dark:text-zinc-400">{project.stack}</span>
+									<p class="mt-1 text-sm text-zinc-600 dark:text-zinc-400">{project.desc}</p>
+								</SectionCard>
+							))
+						}
 					</div>
 				</div>
 			</section>
@@ -172,7 +374,7 @@ const BASE = import.meta.env.BASE_URL;
 							</svg>
 						</div>
 						<div>
-							<h3 class="font-semibold text-zinc-900 dark:text-zinc-100">2025 Tencent Hackathon AI Coding</h3>
+							<h3 class="font-semibold text-zinc-900 dark:text-zinc-100">Tencent Hackathon 2025 — AI Coding</h3>
 							<p class="text-sm text-zinc-600 dark:text-zinc-400">First Prize (CityU) · Third Prize (Final)</p>
 						</div>
 					</div>
